@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网页聊天程序</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/client.css">
+</head>
+<body>
+    <!-- 作为遮罩层，实现背景模糊的效果 -->
+    <div class="cover"></div>
+    <!-- 这个 div 作为整个界面的总的容器 -->
+     <div class="client-container">
+        <!-- 中间的聊天区域 -->
+        <div class="main">
+            <!-- 左侧区域，显示好友列表和会话列表 -->
+            <div class="left">
+                <!-- 当前登录用户的头像和用户名（点击头像可上传） -->
+                <div class="user" id="my-user">
+                    <img id="my-avatar" src="/avatar?userId=0" alt="头像" title="点击上传头像">
+                    <span id="my-username">zhangsan</span>
+                </div>
+                <!-- 这是搜索框 -->
+                <div class="search">
+                    <!-- 搜索框中的输入框 -->
+                    <input type="text" id="search-input">
+                    <!-- 点击按钮进行搜索 -->
+                    <button id="search-btn"></button>
+                </div>
+                <!-- 标签页 -->
+                <div class="tab">
+                    <!-- 会话列表标签（消息图标） -->
+                    <div class="tab-session"></div>
+                    <!-- 群聊列表标签 -->
+                    <div class="tab-group"></div>
+                    <!-- 好友列表标签（用户图标） -->
+                    <div class="tab-friend"></div>
+                </div>
+                <!-- 私聊会话列表 -->
+                <ul class="list" id="session-list"></ul>
+                <!-- 群聊会话列表 -->
+                <ul class="list hide" id="group-list"></ul>
+                <!-- 好友列表 -->
+                <ul class="list hide" id="friend-list"></ul>
+                <!-- 左下角建群按钮 -->
+                <div class="bottom">
+                    <button id="btn-create-group">建群</button>
+                </div>
+            </div>
+            <!-- 右侧区域，显示聊天编辑框 -->
+            <div class="right">
+                <!-- 会话标题 -->
+                <div class="title">
+                    <span class="title-text"></span>
+                    <!-- 群聊「···」更多按钮 -->
+                    <button class="btn-more hide" id="btn-group-more">···</button>
+                    <!-- 下拉菜单：查看群成员 / 退出群聊 -->
+                    <div class="more-menu hide" id="group-more-menu">
+                        <div class="more-item" id="menu-view-members">查看群成员</div>
+                        <div class="more-item" id="menu-change-group-avatar">更换群头像</div>
+                        <div class="more-item quit" id="menu-quit-group">退出群聊</div>
+                    </div>
+                </div>
+                <!-- 消息区 -->
+                <div class="message-show"></div>
+                <!-- 消息编辑框 -->
+                <textarea class="message-input"></textarea>
+                <!-- 上传文件按钮 + 发送按钮 -->
+                <div class="ctrl">
+                    <button class="btn-upload">上传</button>
+                    <button class="btn-send">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 建群弹窗 -->
+    <div class="mask hide" id="group-dialog-mask">
+        <div class="group-dialog">
+            <h3>创建群聊</h3>
+            <div class="row">
+                <span>群名称</span>
+                <input type="text" id="group-name">
+            </div>
+            <div class="row">
+                <span>已选成员</span>
+            </div>
+            <ul id="group-selected-users"></ul>
+            <div class="dialog-ctrl">
+                <button id="btn-group-confirm">创建</button>
+                <button id="btn-group-cancel">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 群成员弹窗 -->
+    <div class="mask hide" id="member-dialog-mask">
+        <div class="group-dialog">
+            <h3>群成员</h3>
+            <ul id="group-member-list"></ul>
+            <div class="dialog-ctrl">
+                <button id="btn-member-close">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加好友弹窗 -->
+    <div class="mask hide" id="friend-request-dialog-mask">
+        <div class="group-dialog">
+            <h3>添加好友</h3>
+            <div class="row">
+                <span>用户</span>
+                <span id="friend-request-username"></span>
+            </div>
+            <div class="row">
+                <span>理由</span>
+                <input type="text" id="friend-request-reason">
+            </div>
+            <div class="dialog-ctrl">
+                <button id="btn-send-friend-request">添加好友</button>
+                <button id="btn-friend-request-cancel">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除好友确认弹窗 -->
+    <div class="mask hide" id="delete-friend-dialog-mask">
+        <div class="group-dialog">
+            <h3>是否删除好友</h3>
+            <div class="dialog-ctrl">
+                <button id="btn-delete-friend-confirm">删除</button>
+                <button id="btn-delete-friend-cancel">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 隐藏的文件选择框，用于点击「上传」后选择本地文件 -->
+    <input type="file" id="file-input" class="hide">
+
+    <!-- 隐藏的文件选择框，用于点击头像后上传头像图片 -->
+    <input type="file" id="avatar-input" class="hide" accept="image/*">
+
+    <!-- 隐藏的文件选择框，用于更换群头像 -->
+    <input type="file" id="group-avatar-input" class="hide" accept="image/*">
+
+    <!-- 引入jquery，注意，这个引入操作要在使用之前！否则会找不到相关函数的定义 -->
+    <script src="https://libs.baidu.com/jquery/2.0.3/jquery.min.js"></script>
+    <script src="js/client.js"></script>
+</body>
+</html>

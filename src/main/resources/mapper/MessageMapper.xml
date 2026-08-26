@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.java_chatroom.model.MessageMapper">
+    <select id="getLastMessageBySessionId" resultType="java.lang.String">
+        select content from message where sessionId = #{sessionId} order by postTime desc limit 1
+    </select>
+
+    <select id="getMessagesBySessionId" resultType="com.example.java_chatroom.model.Message">
+        select messageId, fromId, username as fromName, sessionId, content, messageType, fileId, recalled
+        from user, message
+        where user.userId = message.fromId and message.sessionId = #{sessionId}
+        order by postTime desc limit 100
+    </select>
+
+    <insert id="add" useGeneratedKeys="true" keyProperty="messageId">
+        insert into message values(null, #{fromId}, #{sessionId}, #{content}, now(), #{messageType}, #{fileId}, 0)
+    </insert>
+
+    <select id="selectByMessageId" resultType="com.example.java_chatroom.model.Message">
+        select * from message where messageId = #{messageId}
+    </select>
+
+    <update id="updateToRecallNotice">
+        update message set content = #{content}, messageType = 1, fileId = 0 where messageId = #{messageId}
+    </update>
+
+    <delete id="deleteMessagesBySessionId">
+        delete from message where sessionId = #{sessionId}
+    </delete>
+</mapper>

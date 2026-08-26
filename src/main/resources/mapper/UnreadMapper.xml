@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.java_chatroom.model.UnreadMapper">
+    <insert id="addUnread">
+        insert into session_unread(userId, sessionId, unreadCount) values(#{userId}, #{sessionId}, 1)
+        on duplicate key update unreadCount = unreadCount + 1
+    </insert>
+
+    <delete id="clearUnread">
+        delete from session_unread where userId = #{userId} and sessionId = #{sessionId}
+    </delete>
+
+    <delete id="deleteBySessionId">
+        delete from session_unread where sessionId = #{sessionId}
+    </delete>
+
+    <select id="selectUnreadByUserId" resultType="com.example.java_chatroom.model.MessageSession">
+        select sessionId, unreadCount from session_unread where userId = #{userId}
+    </select>
+</mapper>

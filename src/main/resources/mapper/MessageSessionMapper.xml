@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.java_chatroom.model.MessageSessionMapper">
+    <select id="getSessionsByUserId" resultType="com.example.java_chatroom.model.MessageSession">
+        select sessionId, type, groupName, avatarPath from message_session
+        where sessionId in
+        (select sessionId from message_session_user where userId = #{userId})
+        order by lastTime desc
+    </select>
+
+    <select id="getFriendsBySessionId" resultType="com.example.java_chatroom.model.Friend">
+        select userId as friendId, username as friendName, avatarPath from user
+        where userId in
+        (select userId from message_session_user where sessionId = #{sessionId} and userId != #{selfUserId})
+    </select>
+
+    <insert id="addMessageSession" useGeneratedKeys="true" keyProperty="sessionId">
+        insert into message_session(lastTime, type, groupName) values(now(), #{type}, #{groupName});
+    </insert>
+
+    <insert id="addMessageSessionUser">
+        insert into message_session_user values(#{sessionId}, #{userId})
+    </insert>
+
+    <update id="updateGroupName">
+        update message_session set groupName = #{groupName} where sessionId = #{sessionId}
+    </update>
+
+    <select id="getGroupMembersBySessionId" resultType="com.example.java_chatroom.model.Friend">
+        select userId as friendId, username as friendName from user
+        where userId in (select userId from message_session_user where sessionId = #{sessionId})
+    </select>
+
+    <delete id="deleteMessageSessionUser">
+        delete from message_session_user where sessionId = #{sessionId} and userId = #{userId}
+    </delete>
+
+    <select id="countSessionUsers" resultType="java.lang.Integer">
+        select count(*) from message_session_user where sessionId = #{sessionId}
+    </select>
+
+    <delete id="deleteMessageSessionUsersBySessionId">
+        delete from message_session_user where sessionId = #{sessionId}
+    </delete>
+
+    <delete id="deleteMessageSession">
+        delete from message_session where sessionId = #{sessionId}
+    </delete>
+
+    <select id="getGroupNameBySessionId" resultType="java.lang.String">
+        select groupName from message_session where sessionId = #{sessionId}
+    </select>
+
+    <update id="updateAvatarPath">
+        update message_session set avatarPath = #{avatarPath} where sessionId = #{sessionId}
+    </update>
+
+    <select id="getAvatarPathBySessionId" resultType="java.lang.String">
+        select avatarPath from message_session where sessionId = #{sessionId}
+    </select>
+
+    <select id="countSessionUser" resultType="java.lang.Integer">
+        select count(*) from message_session_user where sessionId = #{sessionId} and userId = #{userId}
+    </select>
+
+    <select id="getSessionTypeBySessionId" resultType="java.lang.Integer">
+        select type from message_session where sessionId = #{sessionId}
+    </select>
+
+    <select id="getPrivateSessionIdsBetween" resultType="java.lang.Integer">
+        select ms.sessionId from message_session ms
+        where ms.type = 0
+        and ms.sessionId in (select sessionId from message_session_user where userId = #{userId})
+        and ms.sessionId in (select sessionId from message_session_user where userId = #{friendId})
+    </select>
+</mapper>

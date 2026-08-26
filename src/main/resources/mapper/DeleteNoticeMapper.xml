@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.java_chatroom.model.DeleteNoticeMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into friend_deleted_notice values(null, #{userId}, #{fromName}, now())
+    </insert>
+
+    <select id="selectByUserId" resultType="com.example.java_chatroom.model.DeleteNotice">
+        select id, userId, fromName from friend_deleted_notice where userId = #{userId} order by id desc
+    </select>
+
+    <delete id="deleteByUserId">
+        delete from friend_deleted_notice where userId = #{userId}
+    </delete>
+</mapper>

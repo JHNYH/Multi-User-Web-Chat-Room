@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.java_chatroom.model.FriendRequestMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="requestId">
+        insert into friend_request values(null, #{fromId}, #{toId}, #{reason}, now())
+    </insert>
+
+    <select id="selectByToId" resultType="com.example.java_chatroom.model.FriendRequest">
+        select fr.requestId, fr.fromId, u.username as fromName, fr.toId, fr.reason
+        from friend_request fr, user u
+        where fr.fromId = u.userId and fr.toId = #{toId}
+        order by fr.requestId desc
+    </select>
+
+    <select id="selectById" resultType="com.example.java_chatroom.model.FriendRequest">
+        select * from friend_request where requestId = #{requestId}
+    </select>
+
+    <delete id="deleteById">
+        delete from friend_request where requestId = #{requestId}
+    </delete>
+</mapper>

@@ -1,0 +1,793 @@
+/* 这个文件来放置主界面中的样式 */
+
+.client-container {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main {
+    height: 740px;
+    width: 1000px;
+    background-color: rgb(238, 238, 238);
+    border-radius: 5px;
+
+    display: flex;
+
+    z-index: 2;
+}
+
+.main .left {
+    width: 280px;
+    height: 100%;
+    background-color: rgb(46, 50, 56);
+
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+.main .right{
+    width: 720px;
+    height: 100%;
+
+    padding: 0 20px;
+}
+
+.cover {
+    width: 100%;
+    height: 100%;
+
+    background-image: url(../img/cat.jpg);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+
+    /* 为了让 .cover 和 .main 能够重叠，给 .cover 加上个定位属性 */
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    /* 设置了下 z 轴坐标 */
+    z-index: 1;
+
+    /* 使用 css 滤镜效果，让背景图变的朦胧起来 */
+    filter: blur(70px);
+}
+
+.main .left .user {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.main .left .user img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.main .left .user span {
+    font-size: 20px;
+}
+
+.main .left .search {
+    height: 40px;
+    padding: 0 20px;
+
+    /* 使用弹性布局，让里面的元素，水平方向排列 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.main .left .search input {
+    height: 34px;
+    width: 200px;
+    line-height: 34px;
+    font-size: 14px;
+    color: white;
+    background-color: rgb(38, 41, 46);
+
+    /* 去除边框和轮廓线 */
+    border: none;
+    outline: none;
+    /* 输入框里的文字和左侧边界有个边距 */
+    padding-left: 10px;
+
+    border-radius: 5px;
+}
+
+.main .left .search button {
+    height: 34px;
+    width: 34px;
+    border: none;
+    outline: none;
+
+    background-color: rgb(38, 41, 46);
+
+    border-radius: 5px;
+    background-image: url(../img/搜索.png);
+    background-repeat: no-repeat;
+    background-size: 20px 20px;
+    background-position: center center;
+}
+
+.main .left .search button:active {
+    background-color: grey;
+}
+
+.main .left .tab {
+    height: 50px;
+    display: flex;
+    align-items: center;
+}
+
+.main .left .tab .tab-session {
+    height: 100%;
+    width: 33.333%;
+
+    background-image: url(../img/对话.png);
+    background-repeat: no-repeat;
+    background-size: 30px 30px;
+    background-position: center center;
+}
+
+.main .left .tab .tab-group {
+    height: 100%;
+    width: 33.333%;
+
+    cursor: pointer;
+    user-select: none;
+
+    background-image: url(../img/群聊.png);
+    background-repeat: no-repeat;
+    background-size: 30px 30px;
+    background-position: center center;
+}
+
+.main .left .tab .tab-group.active {
+    background-image: url(../img/群聊2.png);
+}
+
+.main .left .tab .tab-friend {
+    height: 100%;
+    width: 33.333%;
+
+    background-image: url(../img/用户2.png);
+    background-repeat: no-repeat;
+    background-size: 30px 30px;
+    background-position: center center;
+}
+
+.main .left .list {
+    height: 520px;
+
+    /* 如果里面的内容太多了，就自动提供一个滚动条 */
+    overflow: auto;
+}
+
+.main .left .list li {
+    height: 60px;
+    padding: 10px 20px;
+    color: white;
+    border-top: 1px solid black;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* 列表项头像 */
+.main .left .list li .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+/* 列表项文字区 */
+.main .left .list li .info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 未读消息红点 */
+.main .left .list li .unread {
+    display: none;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    min-width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    padding: 0 5px;
+    background-color: red;
+    color: white;
+    border-radius: 10px;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.main .left .list .selected {
+    background-color: rgb(46, 54, 65);
+}
+
+/* 这个样式是给会话列表使用的 */
+.main .left .list li h3,
+.main .left .list li p {
+    height: 20px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* 这个样式是给好友列表使用的 */
+.main .left .list li h4 {
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+/* 好友列表项：勾选框 + 好友名 横向排列 */
+.main .left .list li.friend-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+/* 好友删除按钮（右键好友后显示在右下角） */
+.main .left .list li.friend-item .friend-del-btn {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 2px 10px;
+    background-color: #d9534f;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.main .left .list li.friend-item input[type=checkbox] {
+    width: 16px;
+    height: 16px;
+    margin-right: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* 左下角建群按钮 */
+.main .left .bottom {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.main .left .bottom button {
+    height: 34px;
+    width: 100%;
+    border: none;
+    border-radius: 5px;
+    background-color: rgb(123, 181, 107);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.main .left .bottom button:active {
+    background-color: grey;
+}
+
+/* 应用了这个 css 类的元素就会被自动隐藏 */
+.hide{
+    display: none;
+}
+
+/* 隐藏滚动条 */
+::-webkit-scrollbar {
+    display: none;
+}
+
+.main .right .title {
+    height: 50px;
+    line-height: 50px;
+    font-size: 20px;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+
+    display: flex;
+    align-items: center;
+}
+
+.main .right .title .title-text {
+    flex: 1;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.main .right .title .title-edit {
+    width: 200px;
+    height: 30px;
+    font-size: 18px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.main .right .message-show {
+    height: 550px;
+
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+
+    /* 内容太多，自动进行滚动 */
+    overflow: auto;
+}
+
+.main .right .message-show .message {
+    margin-top: 10px;
+    /* 宽度默认 100%，高度的话不显式设定，后续一条消息的内容有多有少 */
+    display: flex;
+}
+
+/* 这个样式让子元素靠左 */
+.main .right .message-show .message-left {
+    justify-content: flex-start;
+}
+
+/* 这个样式让子元素靠右 */
+.main .right .message-show .message-right {
+    justify-content: flex-end;
+}
+
+.main .right .message-show .message .box {
+    /* box 凸显出左右这样的效果，宽度不能是 100% */
+    width: 500px;
+}
+
+.main .right .message-show .message .box h4 {
+    /* 去掉加粗效果 */
+    font-weight: normal;
+    height: 20px;
+    line-height: 20px;
+    font-size: 16px;
+}
+
+.main .right .message-show .message .box p {
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* 给左侧右侧消息设置背景色 */
+.main .right .message-show .message-left .box p {
+    background-color: #fff;
+}
+
+.main .right .message-show .message-right .box p {
+    background-color: rgb(123, 181, 107);
+}
+
+.main .right .message-input {
+    /* 先把 textarea 转成块级元素，方便设置尺寸啥的 */
+    display: block;
+    width: 100%;
+    height: 100px;
+    border: none;
+    outline: none;
+
+    margin-top: 2px;
+    background-color: rgb(238, 238, 238);
+    padding: 10px;
+    resize: none;
+}
+
+.main .right .ctrl {
+    height: 35px;
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.main .right .ctrl button {
+    height: 35px;
+    width: 100px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.main .right .ctrl button:active {
+    background-color: grey;
+    color: white;
+}
+
+/* 上传文件按钮：中心与发送按钮(宽100px)对齐(偏移25px)，位于输入框线下方、底部区域顶部 */
+.main .right .ctrl .btn-upload {
+    position: absolute;
+    right: 25px;
+    bottom: 118px;
+    height: 18px;
+    width: 50px;
+    font-size: 12px;
+    line-height: 18px;
+    background-color: #e8f0fe;
+    cursor: pointer;
+}
+
+/* 文件消息气泡：醒目的文件样式，一看就是文件 */
+.main .right .message-show .message .box .file-bubble {
+    display: inline-flex;
+    align-items: center;
+    max-width: 300px;
+    padding: 10px 12px;
+    border: 2px solid #4a90d9;
+    border-radius: 10px;
+    background-color: #eaf2fb;
+    box-shadow: 0 2px 6px rgba(74, 144, 217, 0.25);
+    cursor: pointer;
+    text-decoration: none;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.main .right .message-show .message .box .file-bubble:hover {
+    background-color: #d8e8fa;
+    border-color: #357ac9;
+}
+
+.main .right .message-show .message .box .file-bubble .file-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-right: 10px;
+    background-color: #4a90d9;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.main .right .message-show .message .box .file-bubble .file-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.main .right .message-show .message .box .file-bubble .file-name {
+    font-size: 14px;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 180px;
+}
+
+.main .right .message-show .message .box .file-bubble .file-type {
+    font-size: 11px;
+    color: #4a90d9;
+    margin-top: 2px;
+}
+
+.main .right .message-show .message .box .file-bubble .file-download {
+    margin-left: 12px;
+    padding: 3px 8px;
+    background-color: #4a90d9;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+/* 建群弹窗：遮罩层 */
+.mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 建群弹窗：对话框 */
+.group-dialog {
+    width: 320px;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.group-dialog h3 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.group-dialog .row {
+    margin-bottom: 10px;
+}
+
+.group-dialog .row span {
+    display: inline-block;
+    width: 60px;
+}
+
+.group-dialog input[type=text] {
+    width: 200px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+/* 弹窗中显示已选成员 */
+.group-dialog #group-selected-users {
+    list-style: none;
+    max-height: 200px;
+    overflow: auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+.group-dialog #group-selected-users li {
+    height: 30px;
+    line-height: 30px;
+    padding: 0 8px;
+    border-bottom: 1px solid #eee;
+}
+
+/* 弹窗按钮：左下角创建、右下角取消 */
+.group-dialog .dialog-ctrl {
+    display: flex;
+    justify-content: space-between;
+}
+
+.group-dialog .dialog-ctrl button {
+    height: 32px;
+    width: 80px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.group-dialog .dialog-ctrl #btn-group-confirm {
+    background-color: rgb(123, 181, 107);
+    color: white;
+    border: none;
+}
+
+.group-dialog .dialog-ctrl button:active {
+    background-color: grey;
+    color: white;
+}
+
+/* 兜底：.hide 必须最后定义，确保其 display:none 能覆盖 .mask 的 display:flex。
+   否则弹窗会初始就显示，且点「取消」也关不掉。 */
+.hide {
+    display: none !important;
+}
+
+/* 群聊标题栏「···」更多按钮 */
+.main .right .title {
+    position: relative;
+}
+
+.main .right .title .btn-more {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    color: #666;
+    cursor: pointer;
+}
+
+.main .right .title .btn-more:hover {
+    color: #333;
+}
+
+/* 「···」下拉菜单 */
+.main .right .title .more-menu {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 120px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    z-index: 20;
+}
+
+.main .right .title .more-menu .more-item {
+    height: 36px;
+    line-height: 36px;
+    padding: 0 12px;
+    font-size: 14px;
+    color: #333;
+    text-align: left;
+    cursor: pointer;
+}
+
+.main .right .title .more-menu .more-item:hover {
+    background-color: rgb(238, 238, 238);
+}
+
+.main .right .title .more-menu .more-item.quit {
+    color: red;
+}
+
+/* 群成员弹窗列表 */
+.group-dialog #group-member-list {
+    list-style: none;
+    max-height: 200px;
+    overflow: auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+.group-dialog #group-member-list li {
+    height: 30px;
+    line-height: 30px;
+    padding: 0 8px;
+    border-bottom: 1px solid #eee;
+}
+
+/* 搜索结果项（右侧显示） */
+.main .right .message-show .search-result {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin: 6px 0;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.main .right .message-show .search-result:hover {
+    background-color: #e8e8e8;
+}
+
+.main .right .message-show .search-result .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.main .right .message-show .search-result .name {
+    font-size: 16px;
+    color: #333;
+}
+
+/* 好友请求项（好友列表最上面） */
+.main .left .list li.friend-request {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding: 10px 20px;
+    background-color: #3a3f4a;
+    border: 1px solid #555;
+}
+
+.main .left .list li.friend-request .req-info {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.main .left .list li.friend-request .req-info .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.main .left .list li.friend-request .req-reason {
+    font-size: 12px;
+    color: #aaa;
+    margin: 4px 0;
+}
+
+.main .left .list li.friend-request .req-btns button {
+    margin-right: 8px;
+    padding: 3px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.main .left .list li.friend-request .req-btns .btn-accept {
+    background-color: rgb(123, 181, 107);
+    color: white;
+}
+
+.main .left .list li.friend-request .req-btns .btn-refuse {
+    background-color: #999;
+    color: white;
+}
+
+/* 群聊系统提示（有人退出）：居中、红色、聊天字体大小 */
+.system-message {
+    text-align: center;
+    color: red;
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+/* 撤回按钮（右键自己的消息后显示在消息/文件右下角） */
+.main .right .message-show .message {
+    position: relative;
+}
+
+.main .right .message-show .message .recall-btn {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 2px 10px;
+    background-color: #4a90d9;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.main .right .message-show .message .recall-btn:hover {
+    background-color: #357ac9;
+}
+
+/* 已撤回的消息：整句居中显示 */
+.main .right .message-show .message.recalled-msg {
+    justify-content: center;
+}
+
+.main .right .message-show .message.recalled-msg .box {
+    width: 100%;
+}
+
+.main .right .message-show .message .box .recalled {
+    color: #999;
+    font-style: italic;
+    font-size: 13px;
+    padding: 10px;
+    text-align: center;
+}
